@@ -14,7 +14,7 @@ LIST_URL = BASE + "index.aspx?Parser=9,3,17"  # 官網「考試資訊」列表
 
 # key 從 .streamlit/secrets.toml 讀，不寫在程式裡
 client = OpenAI(
-    base_url="http://192.168.16.233:4000/v1",
+    base_url="https://mac.tnfsh.tn.edu.tw:4443/v1",
     api_key=st.secrets["EXO_API_KEY"],
 )
 
