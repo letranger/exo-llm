@@ -36,9 +36,9 @@
   <h2>使用限制</h2>
   <div class="tbl"><table>
     <tr><th>項目</th><th>限制</th><th>原因</th></tr>
-    <tr><td>請求次數</td><td>校內使用不限次數</td><td>每個模型同時約可服務 5–6 個請求，超過會排隊，請互相禮讓</td></tr>
+    <tr><td>請求次數</td><td>不限次數</td><td>每個模型同時約可服務 5–6 個請求，超過會排隊，請互相禮讓</td></tr>
     <tr><td>單次回答長度</td><td>最多 4096 tokens（含思考）</td><td>避免單一請求佔用太久</td></tr>
-    <tr><td>連線範圍</td><td>校內網路</td><td>叢集在校內；Google Colab 連不到，見 <a href="colab.html">Colab 與 Jupyter</a></td></tr>
+    <tr><td>連線範圍</td><td>校內、校外都可以</td><td>入口走加密的 https；在家、Google Colab、雲端上的 app 都連得到，見<a href="#offcampus">下方說明</a></td></tr>
   </table></div>
 
   <h2>常見問題</h2>
@@ -60,6 +60,18 @@
 
   <h3>它和 ChatGPT 一樣嗎？</h3>
   <p>gpt-oss-120b 和 gpt-oss-20b 是 OpenAI 公開釋出的開源模型，和 ChatGPT 是同一家公司做的，但不是同一個模型。它的知識有截止日期，也不會上網查資料；需要最新資訊時，請自己把資料放進提示詞（見 <a href="vibe.html#rag">RAG</a>）。</p>
+
+  <h3 id="offcampus">在家或校外可以用嗎？</h3>
+  <p>可以。網址 <code>https://mac.tnfsh.tn.edu.tw:4443/v1</code> 在校內、校外都連得到，key 也是同一把，程式不用改。Google Colab 也能用，設定方式見 <a href="colab.html">Colab 與 Jupyter</a>。</p>
+
+  <h3>可以把我的 app 放到校外的雲端嗎？</h3>
+  <p>可以。部署在 Streamlit Community Cloud、Render、Vercel 這類雲端平台的 app，一樣能呼叫校內 LLM。有三件事要注意：</p>
+  <ul>
+    <li><b>key 放在平台的 Secrets 或環境變數</b>，不要寫進程式、不要上傳到 GitHub。</li>
+    <li><b>key 只能在後端使用。</b>寫在網頁的 JavaScript 裡，任何人按 F12 都看得到。要由你的伺服器程式去呼叫 LLM，再把結果傳給網頁。</li>
+    <li><b>注意逾時。</b>gpt-oss-120b 回答一次可能要 30 秒到幾分鐘，很多雲端平台等不了這麼久。請加上 <code>stream=True</code>，或改用比較快的 <code>gpt-oss-20b</code>。</li>
+  </ul>
+  <p>app 公開之後，所有使用者的請求都算在你的 key 上，請自己控制用量，別讓它佔滿叢集。</p>
 
   <h3>可以用在其他語言或工具嗎？</h3>
   <p>可以。任何支援「OpenAI 相容 API」的工具都能用，只要把網址設成 <code>https://mac.tnfsh.tn.edu.tw:4443/v1</code>、模型設成 <code>gpt-oss-120b</code> 或 <code>gpt-oss-20b</code>。JavaScript 可以用 <code>openai</code> npm 套件，用法幾乎一樣。</p>

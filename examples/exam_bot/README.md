@@ -19,4 +19,4 @@ EXO_API_KEY = "sk-你的API key"
 ```
 streamlit run app.py
 ```
-瀏覽器會自動打開 http://localhost:8501 。要在校內網路才連得到叢集。
+瀏覽器會自動打開 http://localhost:8501 。在學校或在家都能執行。

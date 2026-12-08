@@ -29,7 +29,7 @@
   <h2>你需要的三樣東西</h2>
   <div class="tbl"><table>
     <tr><th>項目</th><th>內容</th></tr>
-    <tr><td>網址（base_url）</td><td><code>https://mac.tnfsh.tn.edu.tw:4443/v1</code>（只有校內網路連得到）<br><small>舊網址 <code>http://192.168.16.233:4000/v1</code> 即將停用，請改成上面的新網址（key 不用換）</small></td></tr>
+    <tr><td>網址（base_url）</td><td><code>https://mac.tnfsh.tn.edu.tw:4443/v1</code>（校內、校外都連得到）<br><small>舊網址 <code>http://192.168.16.233:4000/v1</code> 即將停用，請改成上面的新網址（key 不用換）</small></td></tr>
     <tr><td>模型名稱（model）</td><td><code>gpt-oss-120b</code>（品質好）或 <code>gpt-oss-20b</code>（速度快），見下表</td></tr>
     <tr><td>API key</td><td>向資訊老師申請，長得像 <code>sk-exo-</code> 開頭的一串亂碼</td></tr>
   </table></div>
@@ -162,7 +162,7 @@ print(quiz[<span class="s">"q"</span>])
     <tr><td><code>401</code> AuthenticationError</td><td>key 錯了或被停用</td><td>檢查 key 有沒有多複製到空白；仍不行請問老師</td></tr>
     <tr><td><code>400</code> 沒有這個模型</td><td>model 名稱打錯</td><td>改成 <code>gpt-oss-120b</code> 或 <code>gpt-oss-20b</code></td></tr>
     <tr><td><code>502</code></td><td>叢集沒有回應</td><td>可能正在重開機，稍後再試或通知老師</td></tr>
-    <tr><td>APIConnectionError / 逾時</td><td>連不到伺服器</td><td>確認你在校內網路；在 Google Colab 上一定連不到，見 <a href="colab.html">說明</a></td></tr>
+    <tr><td>APIConnectionError / 逾時</td><td>連不到伺服器</td><td>檢查網址：要用 <code>https</code>、要有 <code>:4443</code>；再確認電腦的網路正常。校內、校外、Colab 都連得到</td></tr>
     <tr><td>回答是空白</td><td>思考把 max_tokens 用完了</td><td>把 <code>max_tokens</code> 調大，或拿掉</td></tr>
   </table></div>
 
