@@ -1,6 +1,7 @@
 # 南一中考試小幫手（Streamlit 範例）
 
 抓學校官網「考試資訊」的公告，交給校內 LLM（gpt-oss-120b）整理，回答「最近學校有什麼重要考試？」。
+線上試用：https://tnfsh-llm-demo.streamlit.app/
 完整說明見網站的「實作範例」頁：https://letranger.github.io/exo-llm/exambot.html
 
 ## 1. 安裝套件
@@ -19,4 +20,4 @@ EXO_API_KEY = "sk-你的API key"
 ```
 streamlit run app.py
 ```
-瀏覽器會自動打開 http://localhost:8501 。要在校內網路才連得到叢集。
+瀏覽器會自動打開 http://localhost:8501 。在學校或在家都能執行。
