@@ -12,11 +12,16 @@ from openai import OpenAI
 BASE = "https://www.tnfsh.tn.edu.tw/latestevent/"
 LIST_URL = BASE + "index.aspx?Parser=9,3,17"  # 官網「考試資訊」列表
 
-# key 從 .streamlit/secrets.toml 讀，不寫在程式裡
-client = OpenAI(
-    base_url="https://mac.tnfsh.tn.edu.tw:4443/v1",
-    api_key=st.secrets["EXO_API_KEY"],
-)
+LIMIT = 5  # 每個人重新整理網頁前最多問幾次，避免金鑰被濫用
+
+# key 從 .streamlit/secrets.toml（本機）或 Streamlit Cloud 的 Secrets 讀，不寫在程式裡
+try:
+    key = st.secrets["EXO_API_KEY"]
+except Exception:
+    st.error("這個網站還沒有設定金鑰。請在 Secrets 裡設定 EXO_API_KEY。")
+    st.stop()
+
+client = OpenAI(base_url="https://mac.tnfsh.tn.edu.tw:4443/v1", api_key=key)
 
 
 def get_soup(url):
@@ -60,10 +65,15 @@ def ask(question, data):
 
 
 st.title("南一中考試小幫手")
-st.caption("⚠️ 只能在校內網路使用（AI 在校內的叢集上），回答僅供參考，請以學校公告為準。")
+st.caption("AI 跑在南一中校內的 EXO 叢集上，校內外都能用。回答僅供參考，請以學校公告為準。")
 question = st.text_input("想問什麼？", "最近學校有什麼重要考試？")
 
 if st.button("問問看"):
+    used = st.session_state.get("used", 0)
+    if used >= LIMIT:
+        st.warning(f"這次已經問了 {LIMIT} 次，請重新整理網頁再繼續。")
+        st.stop()
+    st.session_state["used"] = used + 1
     with st.spinner("抓取學校公告中…"):
         data = fetch_exams()
     with st.expander("抓到的原始公告（這就是交給 AI 的資料）"):
