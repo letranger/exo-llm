@@ -60,7 +60,7 @@ def ask(question, data):
 
 
 st.title("南一中考試小幫手")
-st.caption("⚠️ AI 的回答僅供參考，請以學校公告為準。")
+st.caption("⚠️ 只能在校內網路使用（AI 在校內的叢集上），回答僅供參考，請以學校公告為準。")
 question = st.text_input("想問什麼？", "最近學校有什麼重要考試？")
 
 if st.button("問問看"):

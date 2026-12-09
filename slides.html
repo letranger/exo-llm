@@ -208,7 +208,6 @@ r = client.chat.completions.create(
     model=<span class="s">"gpt-oss-120b"</span>,
     messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"用一句話介紹 Python"</span>}])
 print(r.choices[0].message.content)</pre>
-    <p class="sub">在學校、在家、Google Colab、雲端上的 app，都用同一個網址。</p>
   </section>
 
   <section class="slide" data-sec="18">
@@ -218,7 +217,7 @@ print(r.choices[0].message.content)</pre>
         <div class="eye">Try it · 實作範例</div>
         <h2>問它：「最近學校有<br><span class="y">什麼重要考試？</span>」</h2>
         <p class="big"><b>考試小幫手</b>會先抓學校官網的「考試資訊」，再交給校內 AI 整理成清單。這就是 RAG：<b>先找資料，再讓 AI 回答</b>。</p>
-        <p class="sub">⚠ 這個示範站只開在校內網路（行動網路打不開）</p>
+        <p class="sub">⚠ 只能在校內網路使用（行動網路連不到）</p>
       </div>
       <div class="qrs">
         <figure><div class="qr"><img src="assets/qr-exambot-app.svg" alt="QR code：192.168.16.233:8501"></div><figcaption><b>掃我試用</b>192.168.16.233:8501</figcaption></figure>

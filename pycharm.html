@@ -97,7 +97,7 @@ models:
 
   <h2>連不上？</h2>
   <ul>
-    <li><b>Connection error：</b>檢查 <code>apiBase</code> 有沒有打錯（要 <code>https</code>、要有 <code>:4443</code>）。在瀏覽器打開 <code>https://mac.tnfsh.tn.edu.tw:4443/health/liveliness</code>，看到 <code>"I'm alive!"</code> 代表入口正常，校內、校外都能測。</li>
+    <li><b>Connection error：</b>確認電腦連的是校內網路。在瀏覽器打開 <code>http://192.168.16.131:8080/health</code>，看到 <code>"ok": true</code> 代表叢集正常。</li>
     <li><b>401：</b>key 打錯，或複製時多帶了空白。</li>
   </ul>
 
